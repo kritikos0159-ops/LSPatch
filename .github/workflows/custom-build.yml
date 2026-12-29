@@ -64,3 +64,5 @@ jobs:
             manager/build/outputs/mapping
           if-no-files-found: error
           retention-days: 14
+
+# Rebuild after switching to the runner-provided Android SDK.
