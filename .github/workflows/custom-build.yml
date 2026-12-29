@@ -1,4 +1,5 @@
 name: Custom LSPatch Build
+# Android SDK packages are pinned to the versions required by the Gradle build.
 
 on:
   push:
