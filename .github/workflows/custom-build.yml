@@ -1,0 +1,61 @@
+name: Custom LSPatch Build
+
+on:
+  push:
+    branches: [ "custom/stability-build" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v5
+        with:
+          version: 1.12.0
+
+      - name: Remove bundled Android CMake
+        shell: bash
+        run: rm -rf "$ANDROID_HOME/cmake"
+
+      - name: Build debug and release
+        run: |
+          {
+            echo 'org.gradle.parallel=true'
+            echo 'org.gradle.jvmargs=-Xmx3g'
+            echo 'android.native.buildOutput=verbose'
+          } >> gradle.properties
+          ./gradlew --no-daemon buildAll
+
+      - name: Upload build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: lspatch-custom-${{ github.sha }}
+          path: |
+            out/debug/*
+            out/release/*
+            patch-loader/build/outputs/mapping
+            manager/build/outputs/mapping
+          if-no-files-found: error
+          retention-days: 14
