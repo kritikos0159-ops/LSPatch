@@ -35,14 +35,18 @@ jobs:
           echo "${ANDROID_HOME:-/usr/local/lib/android/sdk}/platform-tools" >> "$GITHUB_PATH"
           yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
+      - name: Install pinned Android CMake
+        shell: bash
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" --install 'cmake;3.31.6'
+          echo "$ANDROID_HOME/cmake/3.31.6/bin" >> "$GITHUB_PATH"
+
       - name: Set up Ninja
         uses: seanmiddleditch/gha-setup-ninja@v5
         with:
           version: 1.12.0
-
-      - name: Remove bundled Android CMake
-        shell: bash
-        run: rm -rf "$ANDROID_HOME/cmake"
 
       - name: Build debug and release
         run: |
