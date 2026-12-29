@@ -29,6 +29,13 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-37
+            build-tools;37.0.0
+            ndk;29.0.13113456
+            cmake;3.29.8
 
       - name: Set up Ninja
         uses: seanmiddleditch/gha-setup-ninja@v5
