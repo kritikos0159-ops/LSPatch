@@ -120,6 +120,9 @@ fun Project.configureBaseExtension() {
                     // Vector master builds its hook engine as the `native` static lib under
                     // core/native, resolving core/external via a single VECTOR_ROOT.
                     arguments += "-DVECTOR_ROOT=${File(rootDir.absolutePath, "core")}"
+                    // The vendored lsplant/dex_builder sources do not use C++20 modules.
+                    // Disable CMake module scanning to avoid AGP selecting its bundled old Ninja.
+                    arguments += "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF"
                     abiFilters("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
                     val flags = arrayOf(
                         "-Wall",
