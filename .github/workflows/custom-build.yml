@@ -48,8 +48,10 @@ jobs:
         run: |
           python3 -m pip install --break-system-packages ninja==1.13.2
           NINJA_BIN="$(python3 -c 'import ninja; print(ninja.BIN_DIR)')"
-          echo "PATH=$NINJA_BIN:$PATH" >> "$GITHUB_ENV"
           "$NINJA_BIN/ninja" --version
+          # AGP prepends the selected CMake directory, so replace its bundled Ninja.
+          sudo install -m 0755 "$NINJA_BIN/ninja" "$ANDROID_HOME/cmake/3.31.6/bin/ninja"
+          "$ANDROID_HOME/cmake/3.31.6/bin/ninja" --version
 
       - name: Build debug and release
         run: |
