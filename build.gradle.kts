@@ -123,6 +123,10 @@ fun Project.configureBaseExtension() {
                     // The vendored lsplant/dex_builder sources do not use C++20 modules.
                     // Disable CMake module scanning to avoid AGP selecting its bundled old Ninja.
                     arguments += "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF"
+                    val ninjaBin = System.getenv("NINJA_BIN")
+                    if (!ninjaBin.isNullOrBlank()) {
+                        arguments += "-DCMAKE_MAKE_PROGRAM=${File(ninjaBin, "ninja").absolutePath}"
+                    }
                     abiFilters("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
                     val flags = arrayOf(
                         "-Wall",
